@@ -1,0 +1,137 @@
+text,intent,action,entity
+generate program sort numbers,sorting_operation,sort,numbers
+create program sort numbers,sorting_operation,sort,numbers
+write program sort numbers,sorting_operation,sort,numbers
+build program sort numbers,sorting_operation,sort,numbers
+generate program arrange numbers,sorting_operation,sort,numbers
+create program arrange numbers,sorting_operation,sort,numbers
+generate program order numbers,sorting_operation,sort,numbers
+write program order numbers,sorting_operation,sort,numbers
+create program order numbers,sorting_operation,sort,numbers
+build program order numbers,sorting_operation,sort,numbers
+generate program sort integer list,sorting_operation,sort,numbers
+create program sort integer list,sorting_operation,sort,numbers
+write program sort integer list,sorting_operation,sort,numbers
+generate program arrange integer list,sorting_operation,sort,numbers
+create program arrange integer list,sorting_operation,sort,numbers
+generate program sort numeric array,sorting_operation,sort,numbers
+create program sort numeric array,sorting_operation,sort,numbers
+write program sort numeric array,sorting_operation,sort,numbers
+build program sort numeric array,sorting_operation,sort,numbers
+generate program order numeric array,sorting_operation,sort,numbers
+create program reverse string,string_operation,reverse,string
+generate program reverse string,string_operation,reverse,string
+write program reverse string,string_operation,reverse,string
+build program reverse string,string_operation,reverse,string
+create program reverse text,string_operation,reverse,string
+generate program reverse text,string_operation,reverse,string
+write program reverse text,string_operation,reverse,string
+create program flip string,string_operation,reverse,string
+generate program flip string,string_operation,reverse,string
+write program flip string,string_operation,reverse,string
+create program invert string,string_operation,reverse,string
+generate program invert string,string_operation,reverse,string
+write program invert string,string_operation,reverse,string
+create program reverse characters,string_operation,reverse,string
+generate program reverse characters,string_operation,reverse,string
+write program reverse characters,string_operation,reverse,string
+create program reverse text line,string_operation,reverse,string
+generate program reverse text line,string_operation,reverse,string
+write program reverse text line,string_operation,reverse,string
+build program reverse text line,string_operation,reverse,string
+generate program compute factorial,math_operation,compute,factorial
+create program compute factorial,math_operation,compute,factorial
+write program compute factorial,math_operation,compute,factorial
+build program compute factorial,math_operation,compute,factorial
+generate program calculate factorial,math_operation,compute,factorial
+create program calculate factorial,math_operation,compute,factorial
+write program calculate factorial,math_operation,compute,factorial
+generate program evaluate factorial,math_operation,compute,factorial
+create program evaluate factorial,math_operation,compute,factorial
+write program evaluate factorial,math_operation,compute,factorial
+generate program determine factorial,math_operation,compute,factorial
+create program determine factorial,math_operation,compute,factorial
+write program determine factorial,math_operation,compute,factorial
+generate program compute factorial value,math_operation,compute,factorial
+create program compute factorial value,math_operation,compute,factorial
+write program compute factorial value,math_operation,compute,factorial
+build program compute factorial value,math_operation,compute,factorial
+generate program calculate factorial number,math_operation,compute,factorial
+create program calculate factorial number,math_operation,compute,factorial
+generate program search element,search_operation,search,element
+create program search element,search_operation,search,element
+write program search element,search_operation,search,element
+build program search element,search_operation,search,element
+generate program find element,search_operation,search,element
+create program find element,search_operation,search,element
+write program find element,search_operation,search,element
+generate program locate element,search_operation,search,element
+create program locate element,search_operation,search,element
+write program locate element,search_operation,search,element
+generate program lookup element,search_operation,search,element
+create program lookup element,search_operation,search,element
+write program lookup element,search_operation,search,element
+generate program search list element,search_operation,search,element
+create program search list element,search_operation,search,element
+write program search list element,search_operation,search,element
+generate program find array element,search_operation,search,element
+create program find array element,search_operation,search,element
+write program find array element,search_operation,search,element
+generate program count words,text_operation,count,words
+create program count words,text_operation,count,words
+write program count words,text_operation,count,words
+build program count words,text_operation,count,words
+generate program count text words,text_operation,count,words
+create program count text words,text_operation,count,words
+write program count text words,text_operation,count,words
+generate program calculate word count,text_operation,count,words
+create program calculate word count,text_operation,count,words
+write program calculate word count,text_operation,count,words
+generate program determine word count,text_operation,count,words
+create program determine word count,text_operation,count,words
+write program determine word count,text_operation,count,words
+generate program count words in text,text_operation,count,words
+create program count words in text,text_operation,count,words
+write program count words in text,text_operation,count,words
+generate program count words in sentence,text_operation,count,words
+create program count words in sentence,text_operation,count,words
+write program count words in sentence,text_operation,count,words
+generate program sort numbers ascending,sorting_operation,sort,numbers
+create program sort numbers ascending,sorting_operation,sort,numbers
+write program sort numbers ascending,sorting_operation,sort,numbers
+generate program sort numbers descending,sorting_operation,sort,numbers
+create program sort numbers descending,sorting_operation,sort,numbers
+write program sort numbers descending,sorting_operation,sort,numbers
+generate program order list numbers,sorting_operation,sort,numbers
+create program order list numbers,sorting_operation,sort,numbers
+write program order list numbers,sorting_operation,sort,numbers
+generate program arrange number list,sorting_operation,sort,numbers
+create program arrange number list,sorting_operation,sort,numbers
+write program arrange number list,sorting_operation,sort,numbers
+generate program reverse word string,string_operation,reverse,string
+create program reverse word string,string_operation,reverse,string
+write program reverse word string,string_operation,reverse,string
+generate program flip text string,string_operation,reverse,string
+create program flip text string,string_operation,reverse,string
+write program flip text string,string_operation,reverse,string
+generate program invert text characters,string_operation,reverse,string
+create program invert text characters,string_operation,reverse,string
+write program invert text characters,string_operation,reverse,string
+generate program compute factorial integer,math_operation,compute,factorial
+create program compute factorial integer,math_operation,compute,factorial
+write program compute factorial integer,math_operation,compute,factorial
+generate program calculate factorial integer,math_operation,compute,factorial
+create program calculate factorial integer,math_operation,compute,factorial
+write program calculate factorial integer,math_operation,compute,factorial
+generate program search number element,search_operation,search,element
+create program search number element,search_operation,search,element
+write program search number element,search_operation,search,element
+generate program find list element,search_operation,search,element
+create program find list element,search_operation,search,element
+write program find list element,search_operation,search,element
+generate program count total words,text_operation,count,words
+create program count total words,text_operation,count,words
+write program count total words,text_operation,count,words
+generate program calculate words total,text_operation,count,words
+create program calculate words total,text_operation,count,words
+write program calculate words total,text_operation,count,words

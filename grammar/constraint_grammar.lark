@@ -1,0 +1,51 @@
+// Constraint Grammar for NL-to-Code Compiler
+// Supports: field op value, arithmetic exprs, logical AND/OR/NOT, string values
+// Extended for self-healing compatibility
+
+?constraint: or_expr
+
+?or_expr: and_expr
+        | or_expr "OR" and_expr -> or_op
+
+?and_expr: not_expr
+         | and_expr "AND" not_expr -> and_op
+
+?not_expr: "NOT" not_expr -> not_op
+         | condition
+
+condition: expr relop value -> condition_node
+
+?expr: arithmetic_expr
+     | field_ref
+
+arithmetic_expr: field_ref arith_op field_ref -> arith_node
+
+arith_op: "+" -> add
+        | "-" -> sub
+        | "*" -> mul
+        | "/" -> div
+
+field_ref: CNAME ("." CNAME)* -> field_ref_node
+         | CNAME               -> field_ref_node
+
+relop: "==" -> eq
+     | "!=" -> neq
+     | ">"  -> gt
+     | "<"  -> lt
+     | ">=" -> gte
+     | "<=" -> lte
+     | "="  -> eq
+
+value: BOOLEAN        -> bool_val
+     | SIGNED_NUMBER  -> num_val
+     | ESCAPED_STRING -> str_val
+     | CNAME          -> ident_val
+     | "NULL"         -> null_val
+
+BOOLEAN: "true" | "false" | "True" | "False"
+
+%import common.CNAME
+%import common.SIGNED_NUMBER
+%import common.ESCAPED_STRING
+%import common.WS
+%ignore WS

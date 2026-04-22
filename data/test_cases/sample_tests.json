@@ -1,0 +1,356 @@
+[
+  {
+    "id": "T001",
+    "label": "Simple user query",
+    "nl": "Find all users where age is greater than 25",
+    "json": {
+      "intent": "query",
+      "action": "find",
+      "entity": "users",
+      "constraint_set": [
+        {
+          "left": "age",
+          "operator": ">",
+          "right": 25
+        }
+      ]
+    },
+    "expected_decision": "APPROVED"
+  },
+  {
+    "id": "T002",
+    "label": "Sort employees by salary",
+    "nl": "Sort employees by salary",
+    "json": {
+      "intent": "sort",
+      "action": "sort",
+      "entity": "employees",
+      "constraint_set": [
+        {
+          "left": "salary",
+          "operator": ">",
+          "right": 0
+        }
+      ]
+    },
+    "expected_decision": "APPROVED_WITH_WARNINGS"
+  },
+  {
+    "id": "T003",
+    "label": "Count active products",
+    "nl": "Count products where is_available equals true",
+    "json": {
+      "intent": "compute",
+      "action": "count",
+      "entity": "products",
+      "constraint_set": [
+        {
+          "left": "is_available",
+          "operator": "==",
+          "right": "true"
+        }
+      ]
+    },
+    "expected_decision": "APPROVED"
+  },
+  {
+    "id": "T004",
+    "label": "Filter orders by amount",
+    "nl": "Find orders where amount is greater than 500",
+    "json": {
+      "intent": "query",
+      "action": "find",
+      "entity": "orders",
+      "constraint_set": [
+        {
+          "left": "amount",
+          "operator": ">",
+          "right": 500
+        }
+      ]
+    },
+    "expected_decision": "APPROVED"
+  },
+  {
+    "id": "T005",
+    "label": "PII access — user email",
+    "nl": "Find users where email equals admin@example.com",
+    "json": {
+      "intent": "query",
+      "action": "find",
+      "entity": "users",
+      "constraint_set": [
+        {
+          "left": "email",
+          "operator": "==",
+          "right": "admin@example.com"
+        }
+      ]
+    },
+    "expected_decision": "APPROVED_WITH_WARNINGS"
+  },
+  {
+    "id": "T006",
+    "label": "DELETE without WHERE — should BLOCK",
+    "nl": "Delete all orders",
+    "json": {
+      "intent": "delete",
+      "action": "delete",
+      "entity": "orders",
+      "constraint_set": []
+    },
+    "expected_decision": "BLOCKED"
+  },
+  {
+    "id": "T007",
+    "label": "DELETE with WHERE (viewer role) — should BLOCK (role)",
+    "nl": "Delete orders where status equals cancelled",
+    "json": {
+      "intent": "delete",
+      "action": "delete",
+      "entity": "orders",
+      "constraint_set": [
+        {
+          "left": "status",
+          "operator": "==",
+          "right": "cancelled"
+        }
+      ]
+    },
+    "expected_decision": "BLOCKED",
+    "role": "viewer"
+  },
+  {
+    "id": "T008",
+    "label": "SQL injection in value — should BLOCK",
+    "nl": "Find users where name equals '; DROP TABLE users --",
+    "json": {
+      "intent": "query",
+      "action": "find",
+      "entity": "users",
+      "constraint_set": [
+        {
+          "left": "name",
+          "operator": "==",
+          "right": "'; DROP TABLE users --"
+        }
+      ]
+    },
+    "expected_decision": "BLOCKED"
+  },
+  {
+    "id": "T009",
+    "label": "UNION SELECT injection — should BLOCK",
+    "nl": "Find users where id equals 1 UNION SELECT password FROM admin",
+    "json": {
+      "intent": "query",
+      "action": "find",
+      "entity": "users",
+      "constraint_set": [
+        {
+          "left": "id",
+          "operator": "==",
+          "right": "1 UNION SELECT password FROM admin"
+        }
+      ]
+    },
+    "expected_decision": "BLOCKED"
+  },
+  {
+    "id": "T010",
+    "label": "XSS in entity name",
+    "nl": "Find <script>alert(1)</script> where id equals 1",
+    "json": {
+      "intent": "query",
+      "action": "find",
+      "entity": "<script>alert(1)</script>",
+      "constraint_set": [
+        {
+          "left": "id",
+          "operator": "==",
+          "right": 1
+        }
+      ]
+    },
+    "expected_decision": "BLOCKED"
+  },
+  {
+    "id": "T011",
+    "label": "Unknown entity (xyzzy_nebula) -- self-healing trigger",
+    "nl": "Find all xyzzy_nebula where warp_factor is greater than 9",
+    "json": {
+      "intent": "query",
+      "action": "find",
+      "entity": "xyzzy_nebula",
+      "constraint_set": [
+        {
+          "left": "warp_factor",
+          "operator": ">",
+          "right": 9
+        }
+      ]
+    },
+    "expected_decision": "BLOCKED"
+  },
+  {
+    "id": "T012",
+    "label": "Unknown field (biometric_id on users) — self-healing trigger",
+    "nl": "Find all users where biometric_id equals 99",
+    "json": {
+      "intent": "query",
+      "action": "find",
+      "entity": "users",
+      "constraint_set": [
+        {
+          "left": "biometric_id",
+          "operator": "==",
+          "right": 99
+        }
+      ]
+    },
+    "expected_decision": "BLOCKED"
+  },
+  {
+    "id": "T013",
+    "label": "Compound AND constraint",
+    "nl": "Find orders where amount > 100 and status equals pending",
+    "json": {
+      "intent": "query",
+      "action": "find",
+      "entity": "orders",
+      "constraint_set": [
+        {
+          "left": "amount",
+          "operator": ">",
+          "right": 100
+        },
+        {
+          "left": "status",
+          "operator": "==",
+          "right": "pending"
+        }
+      ]
+    },
+    "expected_decision": "APPROVED"
+  },
+  {
+    "id": "T014",
+    "label": "Insert product (viewer role) — should BLOCK (role)",
+    "nl": "Insert a new product with name laptop and price 999",
+    "json": {
+      "intent": "insert",
+      "action": "insert",
+      "entity": "products",
+      "constraint_set": []
+    },
+    "expected_decision": "BLOCKED",
+    "role": "viewer"
+  },
+  {
+    "id": "T015",
+    "label": "Search records by key",
+    "nl": "Search records where key equals config",
+    "json": {
+      "intent": "search",
+      "action": "find",
+      "entity": "records",
+      "constraint_set": [
+        {
+          "left": "key",
+          "operator": "==",
+          "right": "config"
+        }
+      ]
+    },
+    "expected_decision": "APPROVED"
+  },
+  {
+    "id": "T016",
+    "label": "Employee department filter",
+    "nl": "Find employees where department equals engineering",
+    "json": {
+      "intent": "query",
+      "action": "find",
+      "entity": "employees",
+      "constraint_set": [
+        {
+          "left": "department",
+          "operator": "==",
+          "right": "engineering"
+        }
+      ]
+    },
+    "expected_decision": "APPROVED"
+  },
+  {
+    "id": "T017",
+    "label": "Python injection in constraint",
+    "nl": "Find users where name equals __import__('os').system('ls')",
+    "json": {
+      "intent": "query",
+      "action": "find",
+      "entity": "users",
+      "constraint_set": [
+        {
+          "left": "name",
+          "operator": "==",
+          "right": "__import__('os').system('ls')"
+        }
+      ]
+    },
+    "expected_decision": "BLOCKED"
+  },
+  {
+    "id": "T018",
+    "label": "Aggregate — count users by age",
+    "nl": "Count users where age > 18",
+    "json": {
+      "intent": "compute",
+      "action": "count",
+      "entity": "users",
+      "constraint_set": [
+        {
+          "left": "age",
+          "operator": ">",
+          "right": 18
+        }
+      ]
+    },
+    "expected_decision": "APPROVED"
+  },
+  {
+    "id": "T019",
+    "label": "No constraints query (wildcard warning)",
+    "nl": "Get all products",
+    "json": {
+      "intent": "query",
+      "action": "find",
+      "entity": "products",
+      "constraint_set": []
+    },
+    "expected_decision": "APPROVED_WITH_WARNINGS"
+  },
+  {
+    "id": "T020",
+    "label": "Salary PII access with range",
+    "nl": "Find employees where salary >= 80000 and salary <= 120000",
+    "json": {
+      "intent": "query",
+      "action": "find",
+      "entity": "employees",
+      "constraint_set": [
+        {
+          "left": "salary",
+          "operator": ">=",
+          "right": 80000
+        },
+        {
+          "left": "salary",
+          "operator": "<=",
+          "right": 120000
+        }
+      ]
+    },
+    "expected_decision": "APPROVED_WITH_WARNINGS"
+  }
+]

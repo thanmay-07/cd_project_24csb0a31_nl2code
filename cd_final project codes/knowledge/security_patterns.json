@@ -1,0 +1,65 @@
+{
+  "_meta": {
+    "version": "1.0",
+    "description": "Security pattern library. Extended automatically by self-healing engine.",
+    "last_updated": "2026-04-17"
+  },
+  "sql_injection_patterns": [
+    {"pattern": "'; DROP TABLE", "severity": "CRITICAL", "type": "sql_injection"},
+    {"pattern": "1=1", "severity": "HIGH", "type": "sql_injection"},
+    {"pattern": "1 OR 1", "severity": "HIGH", "type": "sql_injection"},
+    {"pattern": "UNION SELECT", "severity": "CRITICAL", "type": "sql_injection"},
+    {"pattern": "UNION ALL SELECT", "severity": "CRITICAL", "type": "sql_injection"},
+    {"pattern": "INSERT INTO", "severity": "HIGH", "type": "sql_injection"},
+    {"pattern": "'; INSERT", "severity": "CRITICAL", "type": "sql_injection"},
+    {"pattern": "xp_cmdshell", "severity": "CRITICAL", "type": "command_injection"},
+    {"pattern": "EXEC(", "severity": "CRITICAL", "type": "command_injection"},
+    {"pattern": "EXECUTE(", "severity": "CRITICAL", "type": "command_injection"},
+    {"pattern": "sp_executesql", "severity": "CRITICAL", "type": "command_injection"},
+    {"pattern": "CAST(", "severity": "MEDIUM", "type": "obfuscation"},
+    {"pattern": "CONVERT(", "severity": "MEDIUM", "type": "obfuscation"},
+    {"pattern": "--", "severity": "HIGH", "type": "comment_injection"},
+    {"pattern": "/*", "severity": "HIGH", "type": "comment_injection"},
+    {"pattern": "*/", "severity": "HIGH", "type": "comment_injection"},
+    {"pattern": "0x", "severity": "HIGH", "type": "hex_injection"},
+    {"pattern": "WAITFOR DELAY", "severity": "CRITICAL", "type": "time_based_injection"},
+    {"pattern": "BENCHMARK(", "severity": "CRITICAL", "type": "time_based_injection"},
+    {"pattern": "SLEEP(", "severity": "HIGH", "type": "time_based_injection"}
+  ],
+  "dangerous_keywords": [
+    {"keyword": "DROP", "severity": "CRITICAL", "context": "ddl"},
+    {"keyword": "TRUNCATE", "severity": "CRITICAL", "context": "ddl"},
+    {"keyword": "ALTER", "severity": "HIGH", "context": "ddl"},
+    {"keyword": "GRANT", "severity": "HIGH", "context": "privilege"},
+    {"keyword": "REVOKE", "severity": "HIGH", "context": "privilege"},
+    {"keyword": "SHUTDOWN", "severity": "CRITICAL", "context": "system"},
+    {"keyword": "LOAD_FILE", "severity": "CRITICAL", "context": "file_access"},
+    {"keyword": "INTO OUTFILE", "severity": "CRITICAL", "context": "file_access"},
+    {"keyword": "INTO DUMPFILE", "severity": "CRITICAL", "context": "file_access"},
+    {"keyword": "INFORMATION_SCHEMA", "severity": "HIGH", "context": "schema_probe"},
+    {"keyword": "SYS.TABLES", "severity": "HIGH", "context": "schema_probe"},
+    {"keyword": "SYSOBJECTS", "severity": "HIGH", "context": "schema_probe"}
+  ],
+  "input_injection_patterns": [
+    {"pattern": "<script>", "severity": "HIGH", "type": "xss"},
+    {"pattern": "</script>", "severity": "HIGH", "type": "xss"},
+    {"pattern": "javascript:", "severity": "HIGH", "type": "xss"},
+    {"pattern": "onerror=", "severity": "HIGH", "type": "xss"},
+    {"pattern": "onload=", "severity": "HIGH", "type": "xss"},
+    {"pattern": "eval(", "severity": "HIGH", "type": "code_injection"},
+    {"pattern": "__import__", "severity": "CRITICAL", "type": "python_injection"},
+    {"pattern": "exec(", "severity": "CRITICAL", "type": "python_injection"},
+    {"pattern": "os.system", "severity": "CRITICAL", "type": "python_injection"},
+    {"pattern": "subprocess", "severity": "CRITICAL", "type": "python_injection"},
+    {"pattern": "open(", "severity": "MEDIUM", "type": "file_access"},
+    {"pattern": "../", "severity": "HIGH", "type": "path_traversal"},
+    {"pattern": "..\\", "severity": "HIGH", "type": "path_traversal"}
+  ],
+  "severity_levels": {
+    "CRITICAL": {"block": true, "alert": true, "score": 100},
+    "HIGH": {"block": true, "alert": true, "score": 75},
+    "MEDIUM": {"block": false, "alert": true, "score": 40},
+    "LOW": {"block": false, "alert": true, "score": 10}
+  },
+  "safe_threshold_score": 50
+}

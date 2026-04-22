@@ -1,0 +1,747 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+
+%% ─── Theme ────────────────────────────────────────────────────────────────────
+\usetheme{Madrid}
+\usecolortheme{seahorse}
+\usefonttheme{professionalfonts}
+
+\definecolor{nitblue}{RGB}{0,51,102}
+\definecolor{nitgold}{RGB}{204,153,0}
+\definecolor{blockedred}{RGB}{180,30,30}
+\definecolor{approvedgreen}{RGB}{30,130,60}
+\definecolor{warnorange}{RGB}{200,100,0}
+\definecolor{codeblue}{RGB}{0,80,160}
+
+\setbeamercolor{frametitle}{bg=nitblue,fg=white}
+\setbeamercolor{title}{bg=nitblue,fg=white}
+\setbeamercolor{structure}{fg=nitblue}
+\setbeamercolor{block title}{bg=nitblue,fg=white}
+\setbeamercolor{block body}{bg=blue!5}
+\setbeamercolor{alerted text}{fg=blockedred}
+
+%% ─── Packages ─────────────────────────────────────────────────────────────────
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{fontawesome5}
+
+\lstset{
+    basicstyle=\ttfamily\scriptsize,
+    keywordstyle=\color{codeblue}\bfseries,
+    commentstyle=\color{gray},
+    stringstyle=\color{approvedgreen},
+    breaklines=true,
+    frame=single,
+    backgroundcolor=\color{blue!4},
+    numbers=none
+}
+
+%% ─── Footer ───────────────────────────────────────────────────────────────────
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox{%
+    \begin{beamercolorbox}[wd=.33\paperwidth,ht=2.5ex,dp=1ex,left]{author in head/foot}%
+      \hspace{1em}\insertshortauthor
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.34\paperwidth,ht=2.5ex,dp=1ex,center]{title in head/foot}%
+      NL-to-Code Compiler
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.33\paperwidth,ht=2.5ex,dp=1ex,right]{date in head/foot}%
+      \insertframenumber{}/\inserttotalframenumber\hspace{1em}
+    \end{beamercolorbox}}%
+}
+\setbeamertemplate{navigation symbols}{}
+
+%% ─── Title ────────────────────────────────────────────────────────────────────
+\title[NL-to-Code Compiler]{%
+  \textbf{Explainable Secure Self-Healing}\\[0.3em]
+  Natural Language to Code Compiler}
+\subtitle{Project-Based Lab (PBL) — Compiler Design (CS3231)}
+\author[K C Thanmay Krishna (24CSB0A31)]{%
+  K C Thanmay Krishna\\[0.2em]
+  {\small Roll No: 24CSB0A31}\\[0.2em]
+  {\small Guide: Prof.~E.~Suresh Babu}}
+\institute[NIT Warangal]{%
+  Department of Computer Science and Engineering\\
+  National Institute of Technology, Warangal}
+\date{April 2026}
+
+\begin{document}
+
+%% ════════════════════════════════════════════════════════════════════
+%% SLIDE 1: Title
+%% ════════════════════════════════════════════════════════════════════
+\begin{frame}
+  \titlepage
+\end{frame}
+
+%% ════════════════════════════════════════════════════════════════════
+%% SLIDE 2: Outline  (required by PBL guidelines)
+%% ════════════════════════════════════════════════════════════════════
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+%% ────────────────────────────────────────────────────────────────────
+\section{Introduction}
+%% ────────────────────────────────────────────────────────────────────
+
+%% SLIDE 3: Introduction — Context
+\begin{frame}{Introduction — Context and Problem}
+
+  \begin{columns}[T]
+    \column{0.55\textwidth}
+    \begin{block}{Why NL-to-Code?}
+      \begin{itemize}
+        \item Business analysts want to query databases in \textbf{plain English}
+        \item NL2SQL tools like WikiSQL, Spider already exist
+        \item But they are \alert{security black-boxes} with no audit trail
+      \end{itemize}
+    \end{block}
+
+    \bigskip
+    \begin{alertblock}{Critical Gaps}
+      \begin{itemize}
+        \item \alert{No injection / tautology detection}
+        \item \alert{No audit log across stages}
+        \item \alert{No WHY reasoning — only WHAT happened}
+        \item \alert{No adaptation to new patterns}
+      \end{itemize}
+    \end{alertblock}
+
+    \column{0.42\textwidth}
+    \begin{exampleblock}{Example threat}
+      \texttt{SELECT * FROM users}\\
+      \texttt{WHERE 1=1;}\\[0.4em]
+      {\small $\rightarrow$ Returns \textbf{ALL rows} including\\passwords and SSNs\\because \texttt{1=1} is always TRUE.}
+    \end{exampleblock}
+  \end{columns}
+\end{frame}
+
+%% SLIDE 4: Introduction — Research Question and Contribution
+\begin{frame}{Introduction — Research Question \& Contribution}
+
+  \begin{block}{Research Question}
+    \textit{Can a compiler-theory-based pipeline for NL query processing simultaneously achieve
+    \textbf{security}, \textbf{transparency}, and \textbf{self-healing} — with all reasoning
+    generated \textbf{deterministically} rather than by an AI?}
+  \end{block}
+
+  \bigskip
+
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+    \textbf{Original Contributions:}
+    \begin{enumerate}
+      \item Nine-stage compiler pipeline with \textbf{audit log propagation}
+      \item Novel \textbf{Tautology Detector} (misses no filter-bypass attack)
+      \item \textbf{Deterministic} Explainability Engine (zero hallucination)
+      \item \textbf{Self-Healing} Engine — adapts without re-training
+    \end{enumerate}
+
+    \column{0.48\textwidth}
+    \textbf{Result Summary:}
+    \begin{itemize}
+      \item \textcolor{approvedgreen}{37/37 unit tests pass}
+      \item \textcolor{approvedgreen}{20/20 API sample tests pass}
+      \item \textcolor{approvedgreen}{100\% tautology detection rate}
+      \item \textcolor{approvedgreen}{Zero AI hallucination in audits}
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+%% ────────────────────────────────────────────────────────────────────
+\section{Background and Previous Work}
+%% ────────────────────────────────────────────────────────────────────
+
+%% SLIDE 5: Compiler Theory Background
+\begin{frame}{Background — Classical Compiler Stages}
+
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+    \begin{block}{Classical Compiler (Aho et al., 2006)}
+      \begin{enumerate}\small
+        \item Lexical Analysis
+        \item Syntactic Analysis (Grammar)
+        \item Semantic Analysis
+        \item \textbf{Intermediate Representation (IR)}
+        \item \textbf{Abstract Syntax Tree (AST)}
+        \item Code Generation
+      \end{enumerate}
+    \end{block}
+    \bigskip
+    \begin{block}{IR and AST}
+      \begin{itemize}\small
+        \item IR: language-independent tagged representation\\carrying \textbf{security + policy flags}
+        \item AST: hierarchical tree of condition nodes\\used by Code Generator to emit SQL + Python
+      \end{itemize}
+    \end{block}
+
+    \column{0.48\textwidth}
+    \begin{block}{Tautology-Based SQL Injection}
+      \begin{itemize}\small
+        \item Attacker appends \texttt{OR 1=1} to bypass WHERE
+        \item ALL rows returned — data breach
+        \item Standard scanners detect keyword patterns\\but \textbf{miss arithmetic tautologies}\\like \texttt{age >= 0} or \texttt{id != 0}
+      \end{itemize}
+    \end{block}
+    \bigskip
+    \begin{block}{RBAC (Ferraiolo et al., 2001)}
+      \begin{itemize}\small
+        \item Role-Based Access Control assigns\\ permissions to roles, not individuals
+        \item Enforced at Stage 4 of our pipeline
+      \end{itemize}
+    \end{block}
+  \end{columns}
+\end{frame}
+
+%% SLIDE 6: Related Work and Gaps
+\begin{frame}{Related Work and Limitations}
+
+  \begin{table}
+    \centering
+    \small
+    \begin{tabular}{lcccc}
+      \toprule
+      \textbf{Feature} & \textbf{WikiSQL} & \textbf{Codex/GPT} & \textbf{LIME} & \textbf{Ours} \\
+      \midrule
+      Natural language input  & \checkmark & \checkmark & \texttimes & \checkmark \\
+      SQL injection detection & \texttimes & \texttimes & \texttimes & \checkmark \\
+      Tautology detection     & \texttimes & \texttimes & \texttimes & \checkmark \\
+      Stage-wise audit log    & \texttimes & \texttimes & \texttimes & \checkmark \\
+      Deterministic WHY       & \texttimes & \texttimes & \texttimes & \checkmark \\
+      Self-healing            & \texttimes & \texttimes & \texttimes & \checkmark \\
+      IR + AST generation     & \texttimes & Partial    & \texttimes & \checkmark \\
+      RBAC enforcement        & \texttimes & \texttimes & \texttimes & \checkmark \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+
+  \bigskip
+  \begin{alertblock}{Key differentiator}
+    Every other system generates code and stops.\\
+    \textbf{Our system generates code AND a full deterministic audit trail explaining every decision.}
+  \end{alertblock}
+\end{frame}
+
+%% ────────────────────────────────────────────────────────────────────
+\section{Approach / Design}
+%% ────────────────────────────────────────────────────────────────────
+
+%% SLIDE 7: Full Architecture Pipeline
+\begin{frame}{Approach — Nine-Stage Pipeline Architecture}
+
+  % Simplified text pipeline diagram
+  \begin{columns}[T]
+    \column{0.38\textwidth}
+    \begin{block}{Pipeline Stages}\small
+      \begin{enumerate}
+        \item[0.] Normalizer
+        \item[1.] Grammar Validator
+        \item[2.] Semantic Analyzer
+        \item[3.] Security Analyzer +\\\ \textit{Tautology Detector}
+        \item[4.] Policy Engine (RBAC)
+        \item[5.] IR Generator
+        \item[6.] AST Builder
+        \item[7.] Code Generator
+        \item[8.] Explainability Engine
+        \item[$*$.] Self-Healing Engine
+      \end{enumerate}
+    \end{block}
+
+    \column{0.58\textwidth}
+    \begin{block}{Audit Log Propagation — Key Design}
+      \small Every stage appends to a shared audit chain:
+      \begin{lstlisting}
+[Stage N] Decision: <what>.
+          Reason: <why>.
+          Input: <data>.
+          Result: <outcome>
+      \end{lstlisting}
+      All audit entries reach Stage 8 (Explainability)\\
+      which assembles them into a human-readable\\
+      \textbf{WHY} report for every decision made.
+    \end{block}
+
+    \bigskip
+    \begin{exampleblock}{Architecture Screenshot}
+      {\small \textit{[Insert screenshot: full architecture diagram]}}
+    \end{exampleblock}
+  \end{columns}
+\end{frame}
+
+%% SLIDE 8: Tautology Detector — Novel Contribution
+\begin{frame}{Approach — Novel: Tautology and Sensitive Field Detector}
+
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+    \begin{alertblock}{Tautology Types Detected}
+      \small
+      \begin{tabular}{lp{3.5cm}}
+        \toprule
+        Pattern & Example \\
+        \midrule
+        Literal equality & \texttt{1 == 1} \\
+        Non-negative int & \texttt{age >= 0} \\
+        Non-zero id      & \texttt{id != 0} \\
+        Self-comparison  & \texttt{x == x} \\
+        Embedded string  & \texttt{"admin or 1=1"} \\
+        \bottomrule
+      \end{tabular}
+      \vspace{0.3em}\\
+      {\footnotesize Standard scanners only catch keyword patterns.\\
+      We catch \textbf{arithmetic logic} tautologies too.}
+    \end{alertblock}
+
+    \column{0.48\textwidth}
+    \begin{block}{Sensitive Field Detection}
+      Fields named: \texttt{password}, \texttt{token},\\
+      \texttt{ssn}, \texttt{secret}, \texttt{credit\_card}
+      \begin{itemize}\small
+        \item Checked against \texttt{policy\_rules.json}
+        \item If \textbf{no protection rule exists}:\\
+              $\rightarrow$ Self-Healing Proposal generated
+        \item Audit reasoning explains WHY\\
+              passwords must be hashed
+      \end{itemize}
+    \end{block}
+
+    \bigskip
+    \begin{exampleblock}{Why Not AI?}
+      \small AI explanations hallucinate.\\
+      All our reasoning is \textbf{deterministic Python}\\
+      — traceable to source code line numbers.
+    \end{exampleblock}
+  \end{columns}
+\end{frame}
+
+%% SLIDE 9: Self-Healing Engine
+\begin{frame}{Approach — Self-Healing Engine}
+
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+    \begin{block}{Trigger Events}
+      \begin{itemize}\small
+        \item Unknown entity (not in ontology)
+        \item Unknown field (not in entity schema)
+        \item Sensitive field with no protection rule
+        \item Tautology pattern not explicitly covered
+      \end{itemize}
+    \end{block}
+    \bigskip
+    \begin{block}{Proposal Lifecycle}
+      \begin{enumerate}\small
+        \item Detect unknown pattern
+        \item Log to \texttt{unknown\_patterns.json}
+        \item Generate \texttt{PolicyProposal} object
+        \item Display in GUI ``Pending Proposals''
+        \item Owner clicks \textbf{Approve} / \textbf{Reject}
+        \item On Approve: live update to\\
+              \texttt{ontology.json} or \texttt{policy\_rules.json}
+      \end{enumerate}
+    \end{block}
+
+    \column{0.48\textwidth}
+    \begin{exampleblock}{Key Advantage}
+      \textbf{No ML re-training required.}\\[0.3em]
+      Rule expansion is instant, deterministic,\\
+      and owner-controlled.\\[0.5em]
+      The system gets smarter on approval\\
+      with zero compute cost.
+    \end{exampleblock}
+    \bigskip
+    \begin{exampleblock}{Screenshot Placeholder}
+      {\small \textit{[Insert: Self-Healing proposals panel\\with Approve/Reject buttons]}}
+    \end{exampleblock}
+  \end{columns}
+\end{frame}
+
+%% ────────────────────────────────────────────────────────────────────
+\section{Demo / System Execution}
+%% ────────────────────────────────────────────────────────────────────
+
+%% SLIDE 10: GUI Overview
+\begin{frame}{Demo — System GUI Panels}
+
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+    \begin{block}{Four Panels at \texttt{http://localhost:5000}}
+      \begin{enumerate}\small
+        \item \textbf{Live Compiler} — NL input $\rightarrow$ 8-stage audit + code
+        \item \textbf{Sample Tests} — 20 pre-built scenarios
+        \item \textbf{Training Engine} — CSV upload, proposals
+        \item \textbf{Knowledge Base} — Live JSON editors
+      \end{enumerate}
+    \end{block}
+    \bigskip
+    \begin{block}{New in This Version}
+      \begin{itemize}\small
+        \item \textbf{Raw IR tab} — shows actual IR JSON tree
+        \item \textbf{Raw AST tab} — shows actual AST JSON tree
+        \item \textbf{WHY reasoning box} — per-stage explanation
+        \item \textbf{Batch Policy Test} — process entire CSV at once
+      \end{itemize}
+    \end{block}
+
+    \column{0.48\textwidth}
+    \begin{exampleblock}{GUI Screenshot 1 — Home}
+      \fbox{\parbox{0.88\textwidth}{\centering\vspace{2.5cm}
+      \textit{[Insert: Full GUI homepage screenshot]}
+      \vspace{2.5cm}}}
+    \end{exampleblock}
+  \end{columns}
+\end{frame}
+
+%% SLIDE 11: Demo Approved Query
+\begin{frame}{Demo — Approved Query}
+
+  \textbf{Input:} ``Find all employees where salary is greater than 50000 and department equals Engineering''
+
+  \begin{columns}[T]
+    \column{0.55\textwidth}
+    \begin{exampleblock}{Audit Trail (Stage Summary)}
+      \begin{lstlisting}
+[Stage 1] Entity 'employees' OK.
+          2 constraints valid.
+[Stage 2] salary=integer OK.
+          department=string OK.
+          PII fields: None.
+[Stage 3] No injection. No tautology.
+          Risk score = 0/10.
+[Stage 4] Role 'viewer' has 'find'
+          permission. No PII block.
+[Stage 5] IR: blocked=False, flags=[].
+[Stage 6] AST: 2 ConditionNodes built.
+[Stage 7] Python: 6 lines.
+          SQL: 3 lines. No stub.
+[Stage 8] APPROVED.
+      \end{lstlisting}
+    \end{exampleblock}
+
+    \column{0.42\textwidth}
+    \begin{exampleblock}{GUI Screenshot — Approved}
+      \fbox{\parbox{0.88\textwidth}{\centering\vspace{3.5cm}
+      \textit{[Insert: APPROVED green badge\\with populated IR/AST tabs]}
+      \vspace{3.5cm}}}
+    \end{exampleblock}
+  \end{columns}
+\end{frame}
+
+%% SLIDE 12: Demo Blocked Tautology
+\begin{frame}{Demo — Blocked: Tautology \texttt{1=1}}
+
+  \textbf{Input:} ``Delete all users where 1 equals 1''
+
+  \begin{columns}[T]
+    \column{0.53\textwidth}
+    \begin{alertblock}{Security Analyzer — WHY Reasoning}
+      \small
+      \textbf{TAUTOLOGY DETECTED:} left=\texttt{1}, op=\texttt{==}, right=\texttt{1}.\\[0.4em]
+      Why this is dangerous: \texttt{1==1} is always TRUE.
+      Adding it to a WHERE clause \textbf{removes all filtering} —
+      every row in the \texttt{users} table would be deleted.
+      This is an irreversible, catastrophic data loss.\\[0.4em]
+      Risk score: \textbf{9/10 CRITICAL}\\
+      Fix: Use a real conditional. Elevate role to \texttt{admin}.
+    \end{alertblock}
+    
+    \begin{alertblock}{Additional Policy Block}
+      \small Role \texttt{viewer} has no \texttt{DELETE} permission.
+    \end{alertblock}
+
+    \column{0.44\textwidth}
+    \begin{exampleblock}{GUI Screenshot — Blocked}
+      \fbox{\parbox{0.88\textwidth}{\centering\vspace{3.5cm}
+      \textit{[Insert: BLOCKED red badge\\+ Stage 3 WHY box open]}
+      \vspace{3.5cm}}}
+    \end{exampleblock}
+  \end{columns}
+\end{frame}
+
+%% ────────────────────────────────────────────────────────────────────
+\section{Evaluation}
+%% ────────────────────────────────────────────────────────────────────
+
+%% SLIDE 13: Evaluation Setup and Metrics
+\begin{frame}{Evaluation — Setup and Metrics}
+
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+    \begin{block}{Experimental Setup}
+      \begin{itemize}\small
+        \item Platform: Windows 11, Python 3.11.8
+        \item Framework: Flask 3.x, Lark 1.x, pytest 9.0.3
+        \item Dataset: 21-row labeled CSV\\
+              (all attack categories covered)
+      \end{itemize}
+    \end{block}
+    \bigskip
+    \begin{block}{Evaluation Metrics}
+      \begin{itemize}\small
+        \item \textbf{Unit test pass rate} (37 tests)
+        \item \textbf{API test pass rate} (20 sample tests)
+        \item \textbf{Decision correctness} (expected vs.\ actual)
+        \item \textbf{Tautology detection rate} (6 patterns)
+        \item \textbf{Self-healing latency} (ms to proposal)
+      \end{itemize}
+    \end{block}
+
+    \column{0.48\textwidth}
+    \begin{block}{Decision Categories Tested}
+      \begin{itemize}\small
+        \item Clean queries (APPROVED)
+        \item SQL injection variants (BLOCKED)
+        \item Tautology conditions (BLOCKED)
+        \item DELETE/UPDATE without WHERE (BLOCKED)
+        \item Role violations (BLOCKED)
+        \item PII access (APPROVED\_WITH\_WARNINGS)
+        \item Unknown entity (BLOCKED + Proposal)
+      \end{itemize}
+    \end{block}
+  \end{columns}
+\end{frame}
+
+%% SLIDE 14: Quantitative Results
+\begin{frame}{Evaluation — Quantitative Results}
+
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+    \begin{table}
+      \caption{Test Suite Summary}
+      \small
+      \begin{tabular}{lcc}
+        \toprule
+        \textbf{Suite} & \textbf{Tests} & \textbf{Pass Rate} \\
+        \midrule
+        Unit tests (pytest) & 37 & \textcolor{approvedgreen}{\textbf{100\%}} \\
+        API sample tests    & 20 & \textcolor{approvedgreen}{\textbf{100\%}} \\
+        Tautology detection & 6  & \textcolor{approvedgreen}{\textbf{100\%}} \\
+        \bottomrule
+      \end{tabular}
+    \end{table}
+    \bigskip
+    \begin{exampleblock}{Screenshot — 20 Test Cards}
+      \fbox{\parbox{0.88\textwidth}{\centering\vspace{1.8cm}
+      \textit{[Insert: All 20 test cards after\\running Run All 20 Tests]}
+      \vspace{1.8cm}}}
+    \end{exampleblock}
+
+    \column{0.48\textwidth}
+    \begin{table}
+      \caption{Selected Decision Results}
+      \small
+      \begin{tabular}{llc}
+        \toprule
+        \textbf{Test} & \textbf{Expected} & \textbf{Match} \\
+        \midrule
+        Clean query & APPROVED & \checkmark \\
+        UNION SELECT & BLOCKED & \checkmark \\
+        DROP TABLE & BLOCKED & \checkmark \\
+        DELETE no WHERE & BLOCKED & \checkmark \\
+        PII access & WARN & \checkmark \\
+        Viewer DELETE & BLOCKED & \checkmark \\
+        Unknown entity & BLOCKED & \checkmark \\
+        Tautology 1=1 & BLOCKED & \checkmark \\
+        age>=0 & BLOCKED & \checkmark \\
+        id!=0 & BLOCKED & \checkmark \\
+        \midrule
+        \textbf{Overall} & & \textbf{20/20} \\
+        \bottomrule
+      \end{tabular}
+    \end{table}
+  \end{columns}
+\end{frame}
+
+%% SLIDE 15: IR and AST Visibility
+\begin{frame}{Evaluation — IR and AST Now Visible in GUI}
+
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+    \begin{block}{Raw IR Tab (New)}
+      \begin{lstlisting}[language=Python]
+{
+  "node_type": "SELECT",
+  "entity": "employees",
+  "action": "find",
+  "blocked": false,
+  "security_flags": [],
+  "policy_flags": [],
+  "pii_fields": [],
+  "constraint_set": [...]
+}
+      \end{lstlisting}
+    \end{block}
+
+    \column{0.48\textwidth}
+    \begin{block}{Raw AST Tab (New)}
+      \begin{lstlisting}[language=Python]
+{
+  "node": "RootNode",
+  "child": {
+    "node": "BodyNode",
+    "entity": "employees",
+    "action": "find",
+    "conditions": [
+      {"node": "ConditionNode",
+       "left": "salary",
+       "op": ">=",
+       "right": 50000}
+    ]
+  }
+}
+      \end{lstlisting}
+    \end{block}
+  \end{columns}
+
+  \bigskip
+  \begin{exampleblock}{} 
+    These tabs prove the intermediate compiler stages are genuinely executed — 
+    not simulated. The Code Generator traverses this tree to produce Python and SQL.
+  \end{exampleblock}
+\end{frame}
+
+%% SLIDE 16: Batch Policy Testing
+\begin{frame}{Evaluation — Batch Policy Testing}
+
+  \begin{columns}[T]
+    \column{0.55\textwidth}
+    \begin{block}{Process}
+      \begin{enumerate}\small
+        \item Upload \texttt{data.csv} (21-row dataset)\\
+              via \textbf{Training Engine} tab $\rightarrow$ Batch Policy Test
+        \item Pipeline runs on \textbf{every row} independently
+        \item Tautology scanner runs across entire dataset
+        \item Auto-generated Policy Proposals displayed
+        \item Owner approves $\rightarrow$ knowledge base updated live
+      \end{enumerate}
+    \end{block}
+    \bigskip
+    \begin{exampleblock}{Batch Results}
+      \small
+      \begin{tabular}{ll}
+        Total rows:     & 21 \\
+        Passed:         & 3 (APPROVED) \\
+        Blocked:        & 16 (BLOCKED) \\
+        New proposals:  & 4+ (sensitive fields, unknowns) \\
+      \end{tabular}
+    \end{exampleblock}
+
+    \column{0.42\textwidth}
+    \begin{exampleblock}{Screenshot — Batch Results}
+      \fbox{\parbox{0.88\textwidth}{\centering\vspace{3.8cm}
+      \textit{[Insert: Batch results showing\\Total Rows/Passed/Blocked/\\New Proposals counters]}
+      \vspace{3.8cm}}}
+    \end{exampleblock}
+  \end{columns}
+\end{frame}
+
+%% ────────────────────────────────────────────────────────────────────
+\section{Conclusion}
+%% ────────────────────────────────────────────────────────────────────
+
+%% SLIDE 17: Conclusion
+\begin{frame}{Conclusion}
+
+  \begin{block}{Most Important Outcome}
+    Classical compiler design principles can be combined with NLP and security engineering 
+    to produce a system that is \textbf{simultaneously usable, secure, auditable, and 
+    self-adaptive.}
+  \end{block}
+
+  \bigskip
+
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+    \textbf{What we proved:}
+    \begin{itemize}
+      \item[\checkmark] Every compiler stage (IR, AST, code gen) maps naturally onto NL queries
+      \item[\checkmark] Deterministic explainability is achievable with zero hallucination
+      \item[\checkmark] Tautology detection catches what standard scanners miss
+      \item[\checkmark] Self-healing via rule expansion is instant and cost-free
+    \end{itemize}
+
+    \column{0.48\textwidth}
+    \textbf{Novel contributions vs.\ prior work:}
+    \begin{itemize}
+      \item[\checkmark] First NL2Code system with per-stage audit chain
+      \item[\checkmark] First system to detect arithmetic tautologies (\texttt{age>=0})
+      \item[\checkmark] First deterministic WHY explainability in NL2SQL
+      \item[\checkmark] First zero-retraining self-healing NL2Code system
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+%% ────────────────────────────────────────────────────────────────────
+\section{Future Work}
+%% ────────────────────────────────────────────────────────────────────
+
+%% SLIDE 18: Future Work
+\begin{frame}{Future Work}
+
+  \begin{enumerate}
+    \item \textbf{End-to-end NL parsing} \\
+          Fine-tune a local T5-base model for the NL$\rightarrow$JSON stage,\\
+          eliminating the manual ChatGPT copy-paste step.
+
+    \bigskip
+    \item \textbf{Live database connector} \\
+          Add PostgreSQL/MySQL adapters to execute generated SQL\\
+          against real databases and display results in the GUI.
+
+    \bigskip
+    \item \textbf{Predictive self-healing} \\
+          Train a small binary classifier on historical approval logs\\
+          to auto-approve low-risk proposals, reducing owner burden.
+
+    \bigskip
+    \item \textbf{Multi-table JOIN support} \\
+          Extend the Lark grammar and AST to handle cross-table\\
+          JOIN queries, significantly broadening applicability.
+  \end{enumerate}
+\end{frame}
+
+%% ════════════════════════════════════════════════════════════════════
+%% SLIDE 19: Q&A
+%% ════════════════════════════════════════════════════════════════════
+\begin{frame}{Thank You — Questions?}
+  \centering
+  \vspace{1cm}
+  {\Large \textbf{Explainable Secure Self-Healing NL-to-Code Compiler}}\\[1cm]
+  \begin{tabular}{rl}
+    Student: & K C Thanmay Krishna \\
+    Roll No: & 24CSB0A31 \\
+    Guide:   & Prof.~E.~Suresh Babu \\
+    Course:  & Compiler Design (CS3231) \\
+    Server:  & \texttt{http://localhost:5000} \\
+  \end{tabular}
+
+  \vspace{1cm}
+  \begin{block}{Anticipated Questions}
+    \small
+    \begin{itemize}
+      \item \textbf{Is the explainability AI-generated?} No — pure deterministic Python. Zero hallucination.
+      \item \textbf{Why not use NL2SQL tools?} No security, no audit, no self-healing.
+      \item \textbf{What is a tautology?} An always-true condition that bypasses WHERE clause filtering.
+      \item \textbf{How does self-healing work?} Detects unknown patterns, proposes rules, owner approves — no ML.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+%% References slide
+\begin{frame}[allowframebreaks]{References}
+  \small
+  \begin{thebibliography}{9}
+    \bibitem{aho2006} A.~V.~Aho et al., \textit{Compilers: Principles, Techniques, and Tools}, 2nd ed. Pearson, 2006.
+    \bibitem{chen2021} M.~Chen et al., ``Evaluating LLMs trained on code,'' arXiv:2107.03374, 2021.
+    \bibitem{yu2018} T.~Yu et al., ``Spider: A large-scale dataset for NL-to-SQL,'' EMNLP, 2018.
+    \bibitem{zhong2017} V.~Zhong et al., ``Seq2SQL,'' arXiv:1709.00103, 2017.
+    \bibitem{halfond2006} W.~Halfond et al., ``A classification of SQL injection attacks,'' IEEE ISSSE, 2006.
+    \bibitem{ferraiolo2001} D.~Ferraiolo et al., ``Proposed NIST standard for RBAC,'' ACM TISSEC, 2001.
+    \bibitem{ribeiro2016} M.~Ribeiro et al., ``Why should I trust you?'' KDD, 2016.
+  \end{thebibliography}
+\end{frame}
+
+\end{document}

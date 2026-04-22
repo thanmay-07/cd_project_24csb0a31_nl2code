@@ -1,0 +1,78 @@
+{
+  "_meta": {
+    "version": "1.0",
+    "description": "Policy rules for the secure NL-to-Code compiler. Extensible via self-healing engine.",
+    "last_updated": "2026-04-17"
+  },
+  "sensitive_actions": {
+    "delete": {
+      "requires_confirmation": true,
+      "requires_role": ["admin", "dba"],
+      "requires_where_clause": true,
+      "audit_mandatory": true,
+      "warning_level": "CRITICAL",
+      "message": "DELETE operation detected. This is irreversible. Confirmation and admin role required."
+    },
+    "update": {
+      "requires_confirmation": true,
+      "requires_role": ["admin", "editor", "dba"],
+      "requires_where_clause": true,
+      "audit_mandatory": true,
+      "warning_level": "HIGH",
+      "message": "UPDATE operation detected. Requires WHERE clause and elevated role."
+    },
+    "insert": {
+      "requires_confirmation": false,
+      "requires_role": ["admin", "editor"],
+      "audit_mandatory": true,
+      "warning_level": "MEDIUM",
+      "message": "INSERT operation detected. Audit log required."
+    },
+    "create": {
+      "requires_confirmation": true,
+      "requires_role": ["admin", "dba"],
+      "audit_mandatory": true,
+      "warning_level": "MEDIUM",
+      "message": "CREATE operation detected. Admin approval required."
+    }
+  },
+  "pii_rules": {
+    "mask_in_logs": true,
+    "mask_in_output": false,
+    "pii_fields": ["email", "name", "salary", "phone", "ssn", "password", "credit_card"],
+    "warning_level": "HIGH",
+    "message": "PII field detected. Ensure data privacy compliance."
+  },
+  "constraint_rules": {
+    "delete_without_where": {
+      "action": "BLOCK",
+      "message": "CRITICAL: DELETE without WHERE clause is forbidden. This would delete ALL records."
+    },
+    "update_without_where": {
+      "action": "BLOCK",
+      "message": "CRITICAL: UPDATE without WHERE clause is forbidden. This would update ALL records."
+    },
+    "wildcard_query": {
+      "action": "WARN",
+      "message": "WARNING: Unconstrained query may return all records. Consider adding filters."
+    }
+  },
+  "role_hierarchy": {
+    "admin": ["admin", "editor", "viewer", "dba"],
+    "dba": ["dba", "admin"],
+    "editor": ["editor"],
+    "viewer": ["viewer"]
+  },
+  "audit_policy": {
+    "always_log": ["delete", "update", "insert", "create"],
+    "log_pii_access": true,
+    "log_security_violations": true,
+    "log_self_healing_events": true,
+    "retention_days": 90
+  },
+  "minimum_security_thresholds": {
+    "max_results_without_limit": 10000,
+    "max_constraint_depth": 10,
+    "allow_cross_entity_delete": false
+  }
+}

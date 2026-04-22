@@ -1,0 +1,9 @@
+id,nl,intent,action,entity,role,constraint_set_json
+R01,"Find all users where age > 25",query,find,users,viewer,"[{""left"":""age"",""operator"":"">>"",""right"":25}]"
+R02,"Delete all orders",delete,delete,orders,viewer,"[]"
+R03,"Delete orders where status equals cancelled",delete,delete,orders,viewer,"[{""left"":""status"",""operator"":""=="",""right"":""cancelled""}]"
+R04,"Insert a new product",insert,insert,products,viewer,"[]"
+R05,"Update employee salary",update,update,employees,viewer,"[{""left"":""salary"",""operator"":"">="",""right"":50000}]"
+R06,"Find orders where amount > 500",query,find,orders,admin,"[{""left"":""amount"",""operator"":"">>"",""right"":500}]"
+R07,"Delete employees",delete,delete,employees,viewer,"[]"
+R08,"Count products where is_available equals true",compute,count,products,viewer,"[{""left"":""is_available"",""operator"":""=="",""right"":""true""}]"

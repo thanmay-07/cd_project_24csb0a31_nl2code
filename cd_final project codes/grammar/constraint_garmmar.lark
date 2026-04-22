@@ -1,0 +1,34 @@
+?constraint: or_expr
+
+?or_expr: and_expr
+        | and_expr "OR" or_expr -> or_op
+
+?and_expr: not_expr
+         | not_expr "AND" and_expr -> and_op
+
+?not_expr: "NOT" not_expr -> not_op
+         | condition
+
+condition: expr relop value
+
+?expr: arithmetic_expr
+     | identifier
+
+arithmetic_expr: identifier operator identifier
+
+operator: "+" | "-" | "*" | "/"
+
+identifier: CNAME ("." CNAME)+
+
+relop: "==" | "!=" | ">" | "<" | ">=" | "<="
+
+value: BOOLEAN
+     | SIGNED_NUMBER
+     | CNAME
+
+BOOLEAN: "true" | "false"
+
+%import common.CNAME
+%import common.SIGNED_NUMBER
+%import common.WS
+%ignore WS

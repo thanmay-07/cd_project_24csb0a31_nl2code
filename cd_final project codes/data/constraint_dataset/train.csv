@@ -1,0 +1,10 @@
+input,target
+age greater than 18,user.age > 18
+balance above 1000,account.balance > 1000
+age greater than 18 and balance above 1000,user.age > 18 AND account.balance > 1000
+age less than 30,user.age < 30
+account balance less than 500,account.balance < 500
+user active true,user.active == true
+user active false,user.active == false
+balance greater than 2000 and age greater than 21,account.balance > 2000 AND user.age > 21
+age greater than 18 and active true,user.age > 18 AND user.active == true

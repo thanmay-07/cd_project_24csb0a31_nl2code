@@ -1,0 +1,372 @@
+{
+  "_meta": {
+    "version": "1.1",
+    "description": "Extensible ontology for NL-to-Code compiler.",
+    "last_updated": "2026-04-19"
+  },
+  "entities": {
+    "users": {
+      "fields": {
+        "id": {
+          "type": "integer",
+          "pii": false,
+          "nullable": false
+        },
+        "name": {
+          "type": "string",
+          "pii": true,
+          "nullable": false
+        },
+        "email": {
+          "type": "string",
+          "pii": true,
+          "nullable": false
+        },
+        "age": {
+          "type": "integer",
+          "pii": false,
+          "nullable": true
+        },
+        "role": {
+          "type": "string",
+          "pii": false,
+          "nullable": true
+        },
+        "salary": {
+          "type": "float",
+          "pii": true,
+          "nullable": true
+        },
+        "department": {
+          "type": "string",
+          "pii": false,
+          "nullable": true
+        },
+        "created_at": {
+          "type": "datetime",
+          "pii": false,
+          "nullable": true
+        },
+        "is_active": {
+          "type": "boolean",
+          "pii": false,
+          "nullable": true
+        },
+        "username": {
+          "type": "string",
+          "pii": false,
+          "nullable": true
+        },
+        "biometric_id": {
+          "type": "string",
+          "pii": false,
+          "nullable": true
+        }
+      },
+      "primary_key": "id",
+      "relationships": [
+        "orders",
+        "employees"
+      ]
+    },
+    "orders": {
+      "fields": {
+        "id": {
+          "type": "integer",
+          "pii": false,
+          "nullable": false
+        },
+        "user_id": {
+          "type": "integer",
+          "pii": false,
+          "nullable": false
+        },
+        "amount": {
+          "type": "float",
+          "pii": false,
+          "nullable": false
+        },
+        "status": {
+          "type": "string",
+          "pii": false,
+          "nullable": false
+        },
+        "product": {
+          "type": "string",
+          "pii": false,
+          "nullable": true
+        },
+        "quantity": {
+          "type": "integer",
+          "pii": false,
+          "nullable": true
+        },
+        "created_at": {
+          "type": "datetime",
+          "pii": false,
+          "nullable": true
+        },
+        "discount": {
+          "type": "float",
+          "pii": false,
+          "nullable": true
+        }
+      },
+      "primary_key": "id",
+      "relationships": [
+        "users",
+        "products"
+      ]
+    },
+    "products": {
+      "fields": {
+        "id": {
+          "type": "integer",
+          "pii": false,
+          "nullable": false
+        },
+        "name": {
+          "type": "string",
+          "pii": false,
+          "nullable": false
+        },
+        "price": {
+          "type": "float",
+          "pii": false,
+          "nullable": false
+        },
+        "category": {
+          "type": "string",
+          "pii": false,
+          "nullable": true
+        },
+        "stock": {
+          "type": "integer",
+          "pii": false,
+          "nullable": true
+        },
+        "description": {
+          "type": "string",
+          "pii": false,
+          "nullable": true
+        },
+        "is_available": {
+          "type": "boolean",
+          "pii": false,
+          "nullable": true
+        }
+      },
+      "primary_key": "id",
+      "relationships": [
+        "orders"
+      ]
+    },
+    "employees": {
+      "fields": {
+        "id": {
+          "type": "integer",
+          "pii": false,
+          "nullable": false
+        },
+        "name": {
+          "type": "string",
+          "pii": true,
+          "nullable": false
+        },
+        "department": {
+          "type": "string",
+          "pii": false,
+          "nullable": true
+        },
+        "salary": {
+          "type": "float",
+          "pii": true,
+          "nullable": true
+        },
+        "manager_id": {
+          "type": "integer",
+          "pii": false,
+          "nullable": true
+        },
+        "hire_date": {
+          "type": "datetime",
+          "pii": false,
+          "nullable": true
+        },
+        "is_active": {
+          "type": "boolean",
+          "pii": false,
+          "nullable": true
+        },
+        "age": {
+          "type": "string",
+          "pii": false,
+          "nullable": true
+        }
+      },
+      "primary_key": "id",
+      "relationships": [
+        "users"
+      ]
+    },
+    "records": {
+      "fields": {
+        "id": {
+          "type": "integer",
+          "pii": false,
+          "nullable": false
+        },
+        "key": {
+          "type": "string",
+          "pii": false,
+          "nullable": false
+        },
+        "value": {
+          "type": "string",
+          "pii": false,
+          "nullable": true
+        },
+        "category": {
+          "type": "string",
+          "pii": false,
+          "nullable": true
+        },
+        "created_at": {
+          "type": "datetime",
+          "pii": false,
+          "nullable": true
+        }
+      },
+      "primary_key": "id",
+      "relationships": []
+    },
+    "invoices": {
+      "fields": {
+        "id": {
+          "type": "integer",
+          "pii": false,
+          "nullable": false
+        },
+        "amount": {
+          "type": "float",
+          "pii": false,
+          "nullable": false
+        },
+        "status": {
+          "type": "string",
+          "pii": false,
+          "nullable": true
+        },
+        "user_id": {
+          "type": "integer",
+          "pii": false,
+          "nullable": false
+        },
+        "due_date": {
+          "type": "datetime",
+          "pii": false,
+          "nullable": true
+        },
+        "paid": {
+          "type": "boolean",
+          "pii": false,
+          "nullable": false
+        }
+      },
+      "primary_key": "id",
+      "relationships": [
+        "users",
+        "orders"
+      ]
+    },
+    "numbers": {
+      "fields": {
+        "value": {
+          "type": "float",
+          "pii": false,
+          "nullable": false
+        }
+      },
+      "primary_key": "value",
+      "relationships": [],
+      "virtual": true
+    },
+    "strings": {
+      "fields": {
+        "value": {
+          "type": "string",
+          "pii": false,
+          "nullable": false
+        }
+      },
+      "primary_key": "value",
+      "relationships": [],
+      "virtual": true
+    },
+    "spaceship": {
+      "fields": {
+        "id": {
+          "type": "integer",
+          "pii": false,
+          "nullable": false
+        },
+        "name": {
+          "type": "string",
+          "pii": false,
+          "nullable": true
+        },
+        "fuel_level": {
+          "type": "string",
+          "pii": false,
+          "nullable": true
+        }
+      },
+      "primary_key": "id",
+      "relationships": []
+    }
+  },
+  "valid_intents": [
+    "query",
+    "sort",
+    "compute",
+    "search",
+    "update",
+    "delete",
+    "insert",
+    "create"
+  ],
+  "valid_actions": [
+    "find",
+    "sort",
+    "count",
+    "compute",
+    "delete",
+    "update",
+    "insert",
+    "create",
+    "reverse",
+    "filter",
+    "aggregate",
+    "join"
+  ],
+  "type_compatibility": {
+    "integer": [
+      "integer",
+      "float"
+    ],
+    "float": [
+      "float",
+      "integer"
+    ],
+    "string": [
+      "string"
+    ],
+    "boolean": [
+      "boolean"
+    ],
+    "datetime": [
+      "datetime",
+      "string"
+    ]
+  }
+}

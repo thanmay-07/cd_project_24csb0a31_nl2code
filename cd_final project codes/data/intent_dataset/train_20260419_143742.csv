@@ -1,0 +1,2 @@
+R1	store 	user	passwords	whose  role is admin
+R2	delete 	users 	whose	passwords length grater than 8

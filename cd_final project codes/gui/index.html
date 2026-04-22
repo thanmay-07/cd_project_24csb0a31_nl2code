@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NL-to-Code Compiler | Explainable · Secure · Self-Healing</title>
+  <meta name="description" content="Explainable Secure Self-Healing NL-to-Code Compilation Framework."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- ════════════════ HEADER ════════════════ -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">NL</div>
+      <div>
+        <span class="logo-title">NL2Code Compiler</span>
+        <span class="logo-sub">Explainable · Secure · Self-Healing</span>
+      </div>
+    </div>
+    <nav class="header-nav">
+      <button class="nav-tab active" id="tab-compiler" onclick="switchTab('compiler')">
+        <span class="tab-icon">🔬</span> Live Compiler
+      </button>
+      <button class="nav-tab" id="tab-tests" onclick="switchTab('tests')">
+        <span class="tab-icon">🧪</span> Sample Tests
+      </button>
+      <button class="nav-tab" id="tab-training" onclick="switchTab('training')">
+        <span class="tab-icon">🧠</span> Self-Healing
+      </button>
+      <button class="nav-tab" id="tab-knowledge" onclick="switchTab('knowledge')">
+        <span class="tab-icon">📚</span> Knowledge Base
+      </button>
+      <button class="nav-tab" id="tab-analytics" onclick="switchTab('analytics')">
+        <span class="tab-icon">📈</span> Analytics
+      </button>
+    </nav>
+    <div class="header-status">
+      <span class="status-dot" id="status-dot"></span>
+      <span id="status-label">Checking...</span>
+    </div>
+  </div>
+</header>
+
+
+<!-- ════════════════════════════════════════════════
+     PANEL 1 — LIVE COMPILER
+════════════════════════════════════════════════ -->
+<main class="panel active" id="panel-compiler">
+
+  <h1 class="panel-title">Live Compiler</h1>
+  <p class="panel-sub">
+    Choose <strong>Auto Mode</strong> (your OpenAI API key required — ChatGPT called automatically)
+    or <strong>Manual Mode</strong> (copy-paste from ChatGPT — free, no key needed).
+  </p>
+
+  <div class="panel-grid two-col">
+
+    <!-- ═══ LEFT: INPUT ═══ -->
+    <section class="card" id="input-card">
+
+      <!-- ── MODE SELECTOR (always visible at top of card) ── -->
+      <div style="border:2px solid #2563eb;border-radius:10px;padding:16px;background:#eff6ff;">
+
+        <div style="font-size:0.78rem;font-weight:800;color:#1d4ed8;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:12px;">
+          Step 0 &mdash; Choose Mode
+        </div>
+
+        <div style="display:flex;gap:24px;flex-wrap:wrap;margin-bottom:14px;">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;font-size:0.9rem;color:#111827;">
+            <input type="radio" name="mode" id="mode-auto" value="auto"
+              onchange="switchMode('auto')" style="width:17px;height:17px;accent-color:#2563eb;">
+            🤖 Auto Mode &mdash; ChatGPT API (fully automatic)
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;font-size:0.9rem;color:#111827;">
+            <input type="radio" name="mode" id="mode-manual" value="manual"
+              onchange="switchMode('manual')" checked style="width:17px;height:17px;accent-color:#2563eb;">
+            ✋ Manual Mode &mdash; paste JSON (no key needed)
+          </label>
+        </div>
+
+        <!-- ── AUTO MODE: API key box (shown when Auto is selected) ── -->
+        <div id="api-key-section" class="hidden">
+          <div style="background:#fefce8;border:2px solid #f59e0b;border-radius:8px;padding:12px 14px;margin-bottom:10px;">
+            <div style="font-size:0.82rem;font-weight:800;color:#92400e;margin-bottom:8px;">
+              🔑 Paste Your OpenAI API Key Here
+            </div>
+            <input type="password" id="openai-api-key"
+              style="width:100%;padding:10px 14px;border:2px solid #f59e0b;border-radius:7px;
+                     font-size:0.88rem;font-family:monospace;background:#fff;color:#111827;
+                     outline:none;box-sizing:border-box;"
+              placeholder="sk-proj-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+              autocomplete="off"/>
+            <div style="display:flex;align-items:center;gap:10px;margin-top:8px;">
+              <label style="font-size:0.78rem;font-weight:600;color:#374151;white-space:nowrap;">Model:</label>
+              <select id="gpt-model" class="select-input" style="flex:1;">
+                <option value="gpt-3.5-turbo">GPT-3.5 Turbo (fastest &amp; cheapest)</option>
+                <option value="gpt-4o-mini">GPT-4o Mini (recommended)</option>
+                <option value="gpt-4o">GPT-4o (most accurate)</option>
+              </select>
+            </div>
+            <div style="font-size:0.72rem;color:#78350f;margin-top:6px;">
+              Key never saved to disk. Only used for this session.
+              Get yours at <a href="https://platform.openai.com/api-keys" target="_blank"
+              style="color:#2563eb;font-weight:700;">platform.openai.com/api-keys</a>
+            </div>
+          </div>
+          <div style="background:#f0fdf4;border:1.5px solid #6ee7b7;border-radius:7px;padding:9px 12px;font-size:0.78rem;color:#065f46;font-weight:600;">
+            ✅ With Auto Mode: Just type your instruction below and click Run &mdash; no copy-paste needed!
+          </div>
+        </div>
+
+        <!-- ── MANUAL MODE: info text ── -->
+        <div id="manual-mode-info" style="font-size:0.78rem;color:#1e40af;background:#dbeafe;border-radius:7px;padding:9px 12px;font-weight:600;">
+          📋 Manual Mode: Click "Generate ChatGPT Prompt" &rarr; paste into ChatGPT &rarr; copy JSON back &rarr; paste below &rarr; Run.
+        </div>
+
+      </div>
+
+      <!-- ── ROLE SELECTOR ── -->
+      <div style="display:flex;align-items:center;gap:10px;">
+        <label class="form-label" style="margin:0;white-space:nowrap;" for="role-select">User Role:</label>
+        <select id="role-select" class="select-input">
+          <option value="viewer">Viewer (read-only)</option>
+          <option value="editor">Editor</option>
+          <option value="admin">Admin</option>
+          <option value="dba">DBA</option>
+        </select>
+        <span style="font-size:0.72rem;color:#6b7280;">This determines what operations are allowed</span>
+      </div>
+
+      <!-- ── NL INPUT ── -->
+      <div class="form-group">
+        <div style="font-size:0.78rem;font-weight:800;color:#1d4ed8;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:5px;">
+          Step 1 &mdash; Type your instruction in plain English
+        </div>
+        <textarea id="nl-input" class="textarea-input" rows="3"
+          placeholder="e.g. Find all employees where salary is greater than 50000 and department equals Engineering"></textarea>
+      </div>
+
+      <!-- ── MANUAL: Generate Prompt button ── -->
+      <button class="btn btn-primary btn-full" id="btn-get-prompt" onclick="getPrompt()">
+        <span class="btn-icon">💬</span> Step 2: Generate ChatGPT Prompt
+      </button>
+
+      <!-- ChatGPT Prompt Display + Side-by-Side launcher -->
+      <div class="chatgpt-prompt-box hidden" id="prompt-box">
+        <div class="prompt-header">
+          <span class="prompt-label">✅ Prompt Ready — Copied to Clipboard!</span>
+          <button class="btn btn-sm btn-secondary" onclick="copyPrompt()">📋 Copy Again</button>
+        </div>
+        <pre class="prompt-text" id="prompt-text"></pre>
+
+        <!-- SIDE-BY-SIDE LAUNCHER -->
+        <div style="background:#f0fdf4;border:2px solid #34d399;border-radius:10px;padding:14px 16px;margin-top:10px;">
+          <div style="font-size:0.82rem;font-weight:800;color:#065f46;margin-bottom:10px;">
+            Step 3 — Open ChatGPT beside this window
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+            <button class="btn btn-run" onclick="openChatGPTSideBySide()" style="flex:1;background:#10b981;">
+              <span class="btn-icon">🪟</span> Open ChatGPT Beside This Window
+            </button>
+          </div>
+          <div style="margin-top:10px;font-size:0.78rem;color:#065f46;line-height:1.7;">
+            <strong>What happens:</strong> ChatGPT opens in a window on the right side of your screen.<br/>
+            Then: <strong>1.</strong> Paste the prompt in ChatGPT &nbsp;→&nbsp;
+            <strong>2.</strong> Copy the JSON it gives you &nbsp;→&nbsp;
+            <strong>3.</strong> Paste it in the box below &nbsp;→&nbsp;
+            <strong>4.</strong> Click Run.
+          </div>
+        </div>
+      </div>
+
+      <!-- ── MANUAL: Paste JSON ── -->
+      <div id="json-section">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+          <div style="font-size:0.78rem;font-weight:800;color:#1d4ed8;text-transform:uppercase;letter-spacing:0.05em;">
+            Step 4 &mdash; Paste JSON from ChatGPT here
+          </div>
+          <button class="btn btn-sm btn-secondary" onclick="loadSampleJson()">Load Sample JSON</button>
+        </div>
+        <textarea id="json-input" class="textarea-input code-textarea" rows="8"
+          placeholder='{"intent":"query","action":"find","entity":"users","constraint_set":[{"left":"age","operator":">","right":30}]}'></textarea>
+      </div>
+
+      <!-- ── RUN BUTTON ── -->
+      <button class="btn btn-run btn-full" id="btn-run" onclick="runPipeline()">
+        <span class="btn-icon">🚀</span>
+        <span id="run-btn-label">Step 4: Run Compiler Pipeline</span>
+      </button>
+
+    </section>
+
+    <!-- ═══ RIGHT: OUTPUT ═══ -->
+    <section class="card" id="output-card">
+      <div class="card-header">
+        <h2 class="card-title"><span class="card-icon">5</span> Pipeline Results &amp; Audit Log</h2>
+        <div class="decision-badge hidden" id="decision-badge"></div>
+      </div>
+
+      <div class="result-summary hidden" id="result-summary"></div>
+
+      <div class="stages-container" id="stages-container">
+        <div class="empty-state">
+          <div class="empty-icon">⚙️</div>
+          <p>Run the pipeline to see the 8-stage audit log here.</p>
+          <p style="margin-top:8px;font-size:0.78rem;">Each stage shows its decision, any issues found, and what was approved or blocked.</p>
+        </div>
+      </div>
+
+      <div class="code-outputs hidden" id="code-outputs">
+        <div style="font-size:0.78rem;font-weight:800;color:#374151;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.04em;">
+          Generated Executable Code
+        </div>
+        <div class="code-tabs">
+          <button class="code-tab active" onclick="switchCodeTab('python')" id="ctab-python">Python Function</button>
+          <button class="code-tab" onclick="switchCodeTab('sql')" id="ctab-sql">SQL Query</button>
+          <button class="code-tab" onclick="switchCodeTab('ir')" id="ctab-ir">Raw IR</button>
+          <button class="code-tab" onclick="switchCodeTab('ast')" id="ctab-ast">Raw AST</button>
+        </div>
+        <pre class="code-block" id="code-python"></pre>
+        <pre class="code-block hidden" id="code-sql"></pre>
+        <pre class="code-block hidden" id="code-ir"></pre>
+        <pre class="code-block hidden" id="code-ast"></pre>
+      </div>
+
+      <div class="healing-alerts hidden" id="healing-alerts"></div>
+    </section>
+
+  </div>
+</main>
+
+
+<!-- ════════════════════════════════════════════════
+     PANEL 2 — SAMPLE TESTS
+════════════════════════════════════════════════ -->
+<main class="panel hidden" id="panel-tests">
+
+  <h1 class="panel-title">Sample Test Suite</h1>
+  <p class="panel-sub">
+    20 pre-built test scenarios covering approved queries, blocked injections, role-based blocks, PII warnings, and self-healing triggers.
+    Click any card to see full generated code and audit details.
+  </p>
+
+  <div class="card">
+    <div class="card-header">
+      <h2 class="card-title"><span class="card-icon">🧪</span> All 20 Test Cases</h2>
+      <div class="test-controls">
+        <label class="form-label" style="margin:0">Default Role:</label>
+        <select class="select-input" id="test-role-select">
+          <option value="admin">Admin</option>
+          <option value="viewer">Viewer</option>
+          <option value="editor">Editor</option>
+        </select>
+        <button class="btn btn-primary" onclick="runAllTests()">&#9654; Run All 20 Tests</button>
+      </div>
+    </div>
+    <div class="info-banner">
+      💡 <span>Tests with a <em>role</em> field always use that specific role. Click <strong>Run All 20 Tests</strong> to see pass/fail on every card.</span>
+    </div>
+    <div class="test-summary hidden" id="test-summary"></div>
+    <div class="tests-grid" id="tests-grid">
+      <div class="empty-state" id="tests-loading">
+        <div class="empty-icon">⏳</div><p>Loading test cases...</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card hidden" id="test-detail-card" style="margin-top:20px;">
+    <div class="card-header">
+      <h2 class="card-title" id="test-detail-title">Test Detail</h2>
+      <button class="btn btn-sm btn-secondary" onclick="closeTestDetail()">✕ Close</button>
+    </div>
+    <div id="test-detail-content"></div>
+  </div>
+
+</main>
+
+
+<!-- ════════════════════════════════════════════════
+     PANEL 3 — SELF-HEALING
+════════════════════════════════════════════════ -->
+<main class="panel hidden" id="panel-training">
+
+  <h1 class="panel-title">Self-Healing Engine</h1>
+  <p class="panel-sub">
+    When the pipeline encounters unknown entities or fields, it logs them and proposes new ontology rules.
+    Approved proposals are added to the knowledge base automatically.
+  </p>
+
+  <div class="panel-grid two-col">
+
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title"><span class="card-icon">📁</span> Dataset Upload</h2>
+      </div>
+      <div class="info-banner">
+        📂 <span>Upload CSV training datasets. Columns: <code>text, intent, action, entity, label</code></span>
+      </div>
+      <div class="upload-zone" id="upload-zone"
+           ondragover="event.preventDefault();this.classList.add('drag-over')"
+           ondragleave="this.classList.remove('drag-over')"
+           ondrop="handleDrop(event)">
+        <div class="upload-icon">📂</div>
+        <p>Drag &amp; drop a CSV dataset here</p>
+        <span class="or-text">— or —</span>
+        <label class="btn btn-secondary">
+          Browse Files
+          <input type="file" id="file-input" accept=".csv,.json" hidden onchange="handleFileSelect(event)"/>
+        </label>
+        <p class="upload-hint">Supported: .csv or .json</p>
+      </div>
+      <div class="form-row">
+        <label class="form-label">Dataset Type:</label>
+        <select class="select-input" id="dataset-kind">
+          <option value="intent">Intent Dataset</option>
+          <option value="constraint">Constraint Dataset</option>
+          <option value="test">Test Dataset</option>
+        </select>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="uploadDataset()" id="btn-upload" disabled>
+        <span class="btn-icon">⬆️</span> Upload Dataset
+      </button>
+      <div class="upload-log" id="upload-log"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title"><span class="card-icon">🔧</span> Pending Rule Proposals</h2>
+        <button class="btn btn-sm btn-secondary" onclick="loadProposals()">↻ Refresh</button>
+      </div>
+      <div class="info-banner">
+        🔧 <span>Auto-generated when pipeline found unknowns. <strong>Approve</strong> to add to ontology. <strong>Reject</strong> to dismiss.</span>
+      </div>
+      <div class="summary-grid" style="margin-bottom:4px;">
+        <div class="summary-stat" id="sh-entities">
+          <div class="stat-num">—</div><div class="stat-label">Unknown Entities</div>
+        </div>
+        <div class="summary-stat" id="sh-fields">
+          <div class="stat-num">—</div><div class="stat-label">Unknown Fields</div>
+        </div>
+        <div class="summary-stat" id="sh-proposals">
+          <div class="stat-num">—</div><div class="stat-label">Pending Proposals</div>
+        </div>
+        <div class="summary-stat" id="sh-approved">
+          <div class="stat-num">—</div><div class="stat-label">Approved Rules</div>
+        </div>
+      </div>
+      <div class="proposals-list" id="proposals-list">
+        <div class="empty-state"><div class="empty-icon">✅</div><p>No pending proposals.</p></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Batch Policy Test -->
+  <div class="card" style="margin-top:20px;">
+    <div class="card-header">
+      <h2 class="card-title"><span class="card-icon">📊</span> Batch Policy Testing — Upload CSV</h2>
+    </div>
+    <div class="info-banner">
+      📊 <span>Upload a CSV of pipeline inputs. The system runs each row, detects policy violations, and <strong>auto-proposes new policy rules</strong>.</span>
+    </div>
+    <div style="background:#f8fafc;border:1px solid #e5e7eb;border-radius:8px;padding:12px;margin:8px 0;">
+      <div style="font-size:0.78rem;font-weight:700;color:#374151;margin-bottom:6px;">Required CSV columns:</div>
+      <code style="font-size:0.73rem;color:#1e40af;font-family:monospace;">id, nl, intent, action, entity, role, constraint_set_json</code>
+      <div style="font-size:0.73rem;color:#6b7280;margin-top:4px;">
+        A sample file is at: <code>data/test_cases/sample_policy_test.csv</code>
+      </div>
+    </div>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+      <label class="btn btn-secondary">
+        Browse CSV
+        <input type="file" id="policy-file-input" accept=".csv" hidden onchange="handlePolicyFileSelect(event)"/>
+      </label>
+      <span id="policy-file-name" style="font-size:0.82rem;color:#6b7280;">No file selected</span>
+      <label class="form-label" style="margin:0;">Default Role:</label>
+      <select class="select-input" id="policy-batch-role">
+        <option value="viewer">Viewer</option>
+        <option value="editor">Editor</option>
+        <option value="admin">Admin</option>
+      </select>
+      <button class="btn btn-primary" onclick="runBatchPolicyTest()" id="btn-batch-policy" disabled>
+        &#9654; Run Batch Test
+      </button>
+    </div>
+    <div id="batch-policy-results" class="hidden" style="margin-top:12px;">
+      <div id="batch-policy-summary"></div>
+      <div id="batch-policy-proposals" style="margin-top:12px;display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+  </div>
+
+  <!-- Activity Log -->
+  <div class="card" style="margin-top:20px;">
+    <div class="card-header">
+      <h2 class="card-title"><span class="card-icon">📊</span> Activity Log</h2>
+      <button class="btn btn-sm btn-secondary" onclick="clearLog()">🗑 Clear</button>
+    </div>
+    <div class="training-log" id="training-log">
+      <div class="log-entry log-info">[SYSTEM] Self-healing engine ready.</div>
+    </div>
+  </div>
+
+</main>
+
+
+<!-- ════════════════════════════════════════════════
+     PANEL 4 — KNOWLEDGE BASE
+════════════════════════════════════════════════ -->
+<main class="panel hidden" id="panel-knowledge">
+
+  <h1 class="panel-title">Knowledge Base Viewer</h1>
+  <p class="panel-sub">
+    Browse the live JSON knowledge bases. Click Load to see current contents.
+    To edit permanently, modify the files in the <code>knowledge/</code> folder.
+  </p>
+
+  <div class="panel-grid three-col">
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title"><span class="card-icon">🗂</span> Ontology</h2>
+        <button class="btn btn-sm btn-primary" onclick="loadOntology()">↻ Load</button>
+      </div>
+      <p style="font-size:0.78rem;color:#6b7280;">Known entities, fields, types, PII flags.</p>
+      <pre class="json-viewer" id="ontology-viewer">Click Load to view ontology.json</pre>
+    </section>
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title"><span class="card-icon">📜</span> Policy Rules</h2>
+        <button class="btn btn-sm btn-primary" onclick="loadPolicy()">↻ Load</button>
+      </div>
+      <p style="font-size:0.78rem;color:#6b7280;">Sensitive actions, PII policy, role-based access rules.</p>
+      <pre class="json-viewer" id="policy-viewer">Click Load to view policy_rules.json</pre>
+    </section>
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title"><span class="card-icon">🛡</span> Security Patterns</h2>
+        <button class="btn btn-sm btn-primary" onclick="loadSecurityPatterns()">↻ Load</button>
+      </div>
+      <p style="font-size:0.78rem;color:#6b7280;">SQL injection, XSS, command injection patterns.</p>
+      <pre class="json-viewer" id="security-viewer">Click Load to view security_patterns.json</pre>
+    </section>
+  </div>
+
+</main>
+
+
+<!-- ════════════════════════════════════════════════
+     PANEL 5 — PERFORMANCE & ANALYTICS
+════════════════════════════════════════════════ -->
+<main class="panel hidden" id="panel-analytics">
+  <h1 class="panel-title">Performance & Complexity Analytics</h1>
+  <p class="panel-sub">
+    Real-time visualization of LLM prompt complexity vs stage performance, correctness thresholds, and policy blocking frequencies. 
+    Runs automatically alongside the Batch Test and Live Compiler.
+  </p>
+  
+  <div class="panel-grid two-col" style="margin-bottom: 20px;">
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Prompt Complexity vs Code Yield</h2>
+      </div>
+      <p style="font-size:0.78rem;color:#6b7280;margin-bottom:10px;">Compares the number of prompt words against generated code layers (Python/SQL Lines).</p>
+      <canvas id="chartComplexityVsYield" style="width:100%; max-height:260px;"></canvas>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Compiler Stage Latency (Performance)</h2>
+      </div>
+      <p style="font-size:0.78rem;color:#6b7280;margin-bottom:10px;">Sub-millisecond execution times mapping the impact of complex queries on security rules.</p>
+      <canvas id="chartStagePerformance" style="width:100%; max-height:260px;"></canvas>
+    </section>
+  </div>
+
+  <div class="panel-grid two-col" style="margin-bottom: 20px;">
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Batch Test Correctness & Health</h2>
+      </div>
+      <p style="font-size:0.78rem;color:#6b7280;margin-bottom:10px;">Proportions of Approved, Blocked, vs Auto-Proposed Policy Rules across datasets.</p>
+      
+      <!-- NEW: Aggressive Stat Badges -->
+      <div style="display:flex; justify-content:space-around; margin-bottom:10px;">
+        <div style="background:#f3f4f6; border-radius:6px; padding:10px; text-align:center; min-width:80px;">
+          <div id="statTotal" style="font-size:1.5rem; font-weight:800; color:#1f2937;">0/0</div>
+          <div style="font-size:0.65rem; color:#6b7280; font-weight:600; text-transform:uppercase;">Clean</div>
+        </div>
+        <div style="background:#fef2f2; border-radius:6px; padding:10px; text-align:center; min-width:80px; border-bottom: 3px solid #ef4444;">
+          <div id="statBlocks" style="font-size:1.5rem; font-weight:800; color:#ef4444;">0/0</div>
+          <div style="font-size:0.65rem; color:#b91c1c; font-weight:600; text-transform:uppercase;">Blocked</div>
+        </div>
+        <div style="background:#fef3c7; border-radius:6px; padding:10px; text-align:center; min-width:80px; border-bottom: 3px solid #f59e0b;">
+          <div id="statProps" style="font-size:1.5rem; font-weight:800; color:#d97706;">0</div>
+          <div style="font-size:0.65rem; color:#b45309; font-weight:600; text-transform:uppercase;">Proposals</div>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:center;">
+        <canvas id="chartBatchHealth" style="max-height:220px;"></canvas>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Failure Threshold Analysis</h2>
+      </div>
+      <p style="font-size:0.78rem;color:#6b7280;margin-bottom:10px;">Mapping Prompt Complexity vs Triggered Security Blocks & Semantic Mismatches.</p>
+      <canvas id="chartFailureThreshold" style="width:100%; max-height:260px;"></canvas>
+    </section>
+  </div>
+
+  <div class="panel-grid two-col" style="margin-bottom: 20px;">
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">AI Assistant Core Correctness</h2>
+      </div>
+      <p style="font-size:0.78rem;color:#6b7280;margin-bottom:10px;">Measures how accurately ChatGPT parsed semantics vs user prompt complexity.</p>
+      
+      <!-- NEW: AI Ambiguity Stat Badge -->
+      <div style="background:#f3f4f6; border-left:4px solid #7c3aed; padding:10px; margin-bottom:15px; border-radius:4px;">
+        <div id="statAIAnalogy" style="font-size:1.1rem; font-weight:700; color:#4c1d95;">0/0 Semantic Mismatches</div>
+        <div style="font-size:0.7rem; color:#6b7280;">Hallucinations caused by ambiguous words blocking at Ontology map.</div>
+      </div>
+
+      <div style="display:flex; justify-content:center;">
+        <canvas id="chartAIAccuracy" style="max-height:190px;"></canvas>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Output Classification Breakdown</h2>
+      </div>
+      <p style="font-size:0.78rem;color:#6b7280;margin-bottom:10px;">Granular view of accepted/warned inputs vs structural rule violations.</p>
+      <canvas id="chartCategorization" style="width:100%; max-height:260px;"></canvas>
+    </section>
+  </div>
+</main>
+
+
+
+<!-- TOAST -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- LOADING OVERLAY -->
+<div class="loading-overlay hidden" id="loading-overlay">
+  <div class="loading-box">
+    <div class="spinner"></div>
+    <div class="loading-text" id="loading-text">Running pipeline...</div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script src="analytics.js"></script>
+</body>
+</html>
